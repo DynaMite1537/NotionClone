@@ -1,0 +1,500 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * NOTION-CLONE DESIGN TOKENS
+ * ==========================
+ * Foundation layer defining the visual language for the Notion-clone application.
+ * Uses Inter font family and Notion's color palette.
+ */
+
+:root {
+  /* ========================================
+   * COLOR PALETTE
+   * ======================================== */
+
+  /* Neutral Grays - Notion's warm gray palette */
+  --color-bg-primary: #FFFFFF;          /* Pure white */
+  --color-bg-subtle: #F7F7F5;           /* Notion's light gray */
+  --color-bg-muted: #F0F0EF;            /* Slightly darker */
+  --color-bg-hover: #F0F0EF;            /* Light hover state */
+  --color-bg-active: #E9E9E8;           /* Active/pressed state */
+  --color-bg-elevated: #FFFFFF;         /* Card background */
+  --color-bg-overlay: rgba(0, 0, 0, 0.04);
+
+  /* Text Colors - Notion's dark palette */
+  --color-text-primary: #37352F;        /* Notion's dark gray - primary text */
+  --color-text-secondary: #37352F;      /* Same as primary for body text */
+  --color-text-muted: #787774;          /* Muted gray */
+  --color-text-subtle: #9B9A97;         /* Subtle/placeholder text */
+  --color-text-disabled: #B4B4B2;       /* Disabled state */
+  --color-text-inverse: #FFFFFF;        /* White text on dark backgrounds */
+
+  /* Border Colors */
+  --color-border-default: #E9E9E8;      /* Subtle border */
+  --color-border-subtle: #E9E9E8;       /* Same as default */
+  --color-border-strong: #C1C1C0;       /* Interactive/hover border */
+  --color-border-focus: #228BE6;        /* Focus ring - blue */
+
+  /* Status Colors - User-configurable palette (8 colors) */
+  --color-status-blue: #228BE6;
+  --color-status-blue-bg: #E7F5FF;
+  --color-status-blue-text: #1971C2;
+
+  --color-status-orange: #FD7E14;
+  --color-status-orange-bg: #FFF4E6;
+  --color-status-orange-text: #E8590C;
+
+  --color-status-green: #40C057;
+  --color-status-green-bg: #EBFBEE;
+  --color-status-green-text: #2F9E44;
+
+  --color-status-red: #FA5252;
+  --color-status-red-bg: #FFF5F5;
+  --color-status-red-text: #E03131;
+
+  --color-status-purple: #7950F2;
+  --color-status-purple-bg: #F3F0FF;
+  --color-status-purple-text: #6741D9;
+
+  --color-status-gray: #868E96;
+  --color-status-gray-bg: #F1F3F5;
+  --color-status-gray-text: #495057;
+
+  --color-status-yellow: #FCC419;
+  --color-status-yellow-bg: #FFF9DB;
+  --color-status-yellow-text: #F08C00;
+
+  --color-status-pink: #E64980;
+  --color-status-pink-bg: #FFF0F6;
+  --color-status-pink-text: #C2255C;
+
+  /* ========================================
+   * TYPOGRAPHY
+   * ======================================== */
+
+  /* Font Families - Inter via @next/font/google */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Fira Code', 'SF Mono', Consolas, monospace;
+
+  /* Font Sizes */
+  --text-xs: 0.6875rem;      /* 11px - timestamps, secondary meta (micro) */
+  --text-sm: 0.8125rem;      /* 13px - meta labels, hints (small) */
+  --text-base: 1rem;         /* 16px - base text, blocks, table cells */
+  --text-lg: 1.125rem;       /* 18px - emphasized body */
+  --text-xl: 1.25rem;        /* 20px - H3 blocks, subsection headers */
+  --text-2xl: 1.5rem;        /* 24px - H2 blocks, section headers */
+  --text-3xl: 2rem;          /* 32px - H1 blocks, entry titles */
+  --text-4xl: 2.5rem;        /* 40px - hero headings */
+
+  /* Font Weights */
+  --font-normal: 400;        /* Normal body text */
+  --font-medium: 500;        /* Headers, emphasized text */
+  --font-semibold: 600;      /* Column headers, button labels */
+  --font-bold: 700;          /* Bold formatting in WYSIWYG */
+  --font-extrabold: 800;     /* Extra emphasis */
+
+  /* Line Heights */
+  --leading-none: 1;
+  --leading-tight: 1.2;      /* Headings - tight spacing for emphasis */
+  --leading-snug: 1.4;       /* Table cells - dense but readable */
+  --leading-normal: 1.5;     /* Blocks - comfortable reading */
+  --leading-relaxed: 1.625;  /* Long-form content */
+
+  /* Letter Spacing */
+  --tracking-tighter: -0.03em;
+  --tracking-tight: -0.015em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.015em;
+
+  /* ========================================
+   * SPACING (4px base unit)
+   * ======================================== */
+
+  --space-0: 0;
+  --space-px: 1px;
+  --space-0-5: 0.125rem;     /* 2px */
+  --space-1: 0.25rem;        /* 4px - XS: icon padding, micro gaps */
+  --space-1-5: 0.375rem;     /* 6px */
+  --space-2: 0.5rem;         /* 8px - SM: label spacing, inline elements */
+  --space-2-5: 0.625rem;     /* 10px */
+  --space-3: 0.75rem;        /* 12px - MD: column padding, block spacing */
+  --space-4: 1rem;           /* 16px - LG: section margins, row spacing */
+  --space-5: 1.25rem;        /* 20px */
+  --space-6: 1.5rem;         /* 24px - XL: page margins, major sections */
+  --space-8: 2rem;           /* 32px - 2XL: large section breaks */
+  --space-10: 2.5rem;        /* 40px */
+  --space-12: 3rem;          /* 48px - 3XL: hero/hero-like spacing */
+  --space-16: 4rem;          /* 64px */
+  --space-20: 5rem;          /* 80px */
+
+  /* ========================================
+   * BORDERS & RADIUS
+   * ======================================== */
+
+  --radius-none: 0;
+  --radius-sm: 0.25rem;      /* 4px - subtle rounding */
+  --radius-md: 0.375rem;     /* 6px - buttons, inputs */
+  --radius-lg: 0.5rem;       /* 8px - cards, modals */
+  --radius-xl: 0.75rem;      /* 12px - larger modals */
+  --radius-2xl: 1rem;        /* 16px - large cards */
+  --radius-full: 9999px;     /* Pills, avatars */
+
+  /* Border Widths */
+  --border-thin: 1px;        /* Thin: subtle separators */
+  --border-medium: 2px;      /* Focus: focus rings */
+  --border-thick: 3px;
+
+  /* ========================================
+   * SHADOWS
+   * ======================================== */
+
+  --shadow-none: none;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.10);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.12);
+  --shadow-2xl: 0 25px 50px rgba(0, 0, 0, 0.16);
+
+  /* Contextual Shadows - Notion-specific */
+  --shadow-dropdown: 0 2px 8px rgba(0, 0, 0, 0.12);         /* Menu shadows */
+  --shadow-modal: 0 4px 16px rgba(0, 0, 0, 0.16);           /* Find/replace modal */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08);             /* Subtle card shadow */
+  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.12);      /* Card hover */
+  --shadow-card-drag: 0 8px 24px rgba(0, 0, 0, 0.16);       /* Card dragging */
+  --shadow-floating: 0 2px 4px rgba(0, 0, 0, 0.08);         /* Floating elements */
+  --shadow-focus: 0 0 0 2px #228BE6;                        /* Focus ring */
+
+  /* ========================================
+   * TRANSITIONS
+   * ======================================== */
+
+  --duration-instant: 0ms;
+  --duration-fast: 100ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --duration-slower: 400ms;
+  --duration-slowest: 500ms;
+
+  --ease-linear: linear;
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  /* ========================================
+   * Z-INDEX SCALE
+   * ======================================== */
+
+  --z-base: 0;
+  --z-elevated: 1;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-popover: 500;
+  --z-tooltip: 600;
+  --z-toast: 700;
+  --z-max: 9999;
+
+  /* ========================================
+   * COMPONENT TOKENS
+   * ======================================== */
+
+  /* Table */
+  --table-header-height: 36px;
+  --table-row-height: 42px;
+  --table-cell-padding-x: 10px;
+  --table-cell-padding-y: 8px;
+
+  /* Kanban */
+  --kanban-column-width: 280px;
+  --kanban-column-gap: 12px;
+  --kanban-card-padding: 12px;
+
+  /* Editor */
+  --editor-max-width: 900px;
+  --editor-padding-x: 96px;
+  --editor-block-spacing: 4px;
+
+  /* Sidebar */
+  --sidebar-width: 240px;
+  --sidebar-collapsed-width: 48px;
+
+  /* Menu */
+  --menu-item-height: 32px;
+  --menu-padding: 6px;
+}
+
+/* ========================================
+ * BASE STYLES
+ * ======================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--font-normal);
+  line-height: var(--leading-normal);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-primary);
+}
+
+/* Typography Base */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  font-weight: var(--font-semibold);
+  line-height: var(--leading-tight);
+  color: var(--color-text-primary);
+}
+
+h1 {
+  font-size: var(--text-3xl);
+  font-weight: var(--font-semibold);
+}
+
+h2 {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-semibold);
+}
+
+h3 {
+  font-size: var(--text-xl);
+  font-weight: var(--font-medium);
+}
+
+p {
+  margin-bottom: var(--space-4);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+a {
+  color: var(--color-status-blue);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background-color: var(--color-bg-subtle);
+  padding: 0.125em 0.375em;
+  border-radius: var(--radius-sm);
+}
+
+pre {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  background-color: var(--color-bg-subtle);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+/* Focus Styles */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+/* Selection */
+::selection {
+  background-color: var(--color-status-blue-bg);
+  color: var(--color-status-blue-text);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-border-strong);
+  border-radius: var(--radius-full);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-text-subtle);
+}
+
+/* ========================================
+ * UTILITY CLASSES
+ * ======================================== */
+
+/* Text Utilities */
+.text-primary { color: var(--color-text-primary); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-muted { color: var(--color-text-muted); }
+.text-subtle { color: var(--color-text-subtle); }
+
+/* Background Utilities */
+.bg-primary { background-color: var(--color-bg-primary); }
+.bg-subtle { background-color: var(--color-bg-subtle); }
+.bg-muted { background-color: var(--color-bg-muted); }
+
+/* Transition Utilities */
+.transition-fast {
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-out);
+}
+
+.transition-normal {
+  transition-duration: var(--duration-normal);
+  transition-timing-function: var(--ease-out);
+}
+
+/* Interactive State */
+.interactive {
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.interactive:hover {
+  background-color: var(--color-bg-hover);
+}
+
+.interactive:active {
+  background-color: var(--color-bg-active);
+}
+
+/* Truncate */
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Line Clamp */
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ========================================
+ * STATUS COLOR CLASSES
+ * ======================================== */
+
+.status-blue {
+  --status-color: var(--color-status-blue);
+  --status-bg: var(--color-status-blue-bg);
+  --status-text: var(--color-status-blue-text);
+}
+
+.status-orange {
+  --status-color: var(--color-status-orange);
+  --status-bg: var(--color-status-orange-bg);
+  --status-text: var(--color-status-orange-text);
+}
+
+.status-green {
+  --status-color: var(--color-status-green);
+  --status-bg: var(--color-status-green-bg);
+  --status-text: var(--color-status-green-text);
+}
+
+.status-red {
+  --status-color: var(--color-status-red);
+  --status-bg: var(--color-status-red-bg);
+  --status-text: var(--color-status-red-text);
+}
+
+.status-purple {
+  --status-color: var(--color-status-purple);
+  --status-bg: var(--color-status-purple-bg);
+  --status-text: var(--color-status-purple-text);
+}
+
+.status-gray {
+  --status-color: var(--color-status-gray);
+  --status-bg: var(--color-status-gray-bg);
+  --status-text: var(--color-status-gray-text);
+}
+
+.status-yellow {
+  --status-color: var(--color-status-yellow);
+  --status-bg: var(--color-status-yellow-bg);
+  --status-text: var(--color-status-yellow-text);
+}
+
+.status-pink {
+  --status-color: var(--color-status-pink);
+  --status-bg: var(--color-status-pink-bg);
+  --status-text: var(--color-status-pink-text);
+}
+
+/* Status Badge */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-0-5) var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  line-height: var(--leading-tight);
+  border-radius: var(--radius-sm);
+  background-color: var(--status-bg);
+  color: var(--status-text);
+}
+
+/* Status Dot */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--status-color);
+}
